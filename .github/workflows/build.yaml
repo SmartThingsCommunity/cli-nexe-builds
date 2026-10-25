@@ -18,7 +18,8 @@ jobs:
     strategy:
       matrix:
         # macos-13 is the most recent Intel available in github actions.
-        os: [macos-13, macos-latest, ubuntu-latest, windows-latest]
+        # Linux is pinned to 24.04 (glibc 2.39) so binaries run on older distros; don't use ubuntu-latest.
+        os: [macos-13, macos-latest, ubuntu-24.04, ubuntu-24.04-arm, windows-latest]
       # This allows builds like Linux to continue when builds like Windows fail.
       fail-fast: false
 
